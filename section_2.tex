@@ -1,0 +1,48 @@
+\section{Estado del Arte y Antecedentes}
+
+\subsection{2.1 Sistemas de Gestión de Energía Tradicionales}
+
+Aunque los enfoques convencionales han sustentado con éxito innumerables misiones espaciales durante décadas, sus limitaciones se vuelven cada vez más evidentes ante la complejidad creciente de los satélites modernos. La mayoría de los Electrical Power Systems (EPS) en CubeSats y satélites pequeños dependen todavía de algoritmos deterministas: seguimiento del punto de máxima potencia (MPPT) perturb-and-observe, controladores PI/PID para regulación de bus y estrategias basadas en reglas heurísticas para la gestión de baterías. 
+
+Estos métodos destacan por su simplicidad y baja demanda computacional. Sin embargo, tienden a fallar cuando las condiciones operativas se alejan de los escenarios nominales. Particularmente llamativo resulta cómo la alternancia entre periodos de iluminación y eclipse, combinada con degradación impredecible de paneles y variaciones súbitas en la demanda de cargas, genera ineficiencias que pueden comprometer misiones completas.
+
+\subsection{2.2 Aplicaciones de IA en Smart Grids}
+
+Resulta revelador observar la brecha entre el avance en sistemas terrestres y su adopción en el espacio. Joshi et al. \cite{Joshi2023} presentan una revisión exhaustiva de técnicas de inteligencia artificial y machine learning aplicadas a sistemas de gestión energética en microgrids. Sus hallazgos muestran que el aprendizaje por refuerzo, las redes neuronales profundas y los algoritmos de optimización basados en pronósticos han logrado mejoras significativas en eficiencia, estabilidad y costos operativos en entornos conectados a tierra.
+
+Modelos predictivos de generación y consumo, junto con agentes multi-objeto capaces de balancear cargas en tiempo real, representan el estado actual de la técnica. No obstante, cabe matizar que estas soluciones suelen asumir conectividad continua, abundantes recursos computacionales y la posibilidad de intervención humana. Características que difieren radicalmente del entorno espacial. Aun así, el cuerpo de conocimiento generado en smart grids terrestres ofrece una base sólida desde la cual adaptar estrategias al contexto orbital.
+
+\subsection{2.3 Gestión de Potencia en Satélites y CubeSats}
+
+Lejos de ser un asunto resuelto, la gestión energética en satélites y especialmente en CubeSats sigue constituyendo un cuello de botella crítico. Shakoor et al. \cite{Shakoor2025} realizan un análisis comprehensivo de los Electrical Power Systems en CubeSats, detallando configuraciones típicas, eficiencias alcanzadas y las principales fuentes de pérdida energética. Sus conclusiones refuerzan que los enfoques tradicionales, aunque robustos, dejan márgenes de mejora sustanciales en utilización de energía.
+
+Abieba et al. \cite{Abieba2025}, por su parte, exploran los conceptos y aplicaciones emergentes de inteligencia artificial específicamente en gestión de energía satelital. Destacan la transición desde sistemas reactivos hacia arquitecturas predictivas y autónomas como un cambio paradigmático necesario. 
+
+En el ámbito de las constelaciones, Ye et al. \cite{Ye2026_SpaceGrid} proponen arquitecturas cooperativas donde los satélites comparten información energética y coordinan su consumo. Este trabajo representa uno de los avances más recientes y relevantes, aunque todavía muestra limitaciones en adaptabilidad individual ante eventos locales imprevistos.
+
+Para sintetizar el panorama actual, la Tabla 2 resume las principales revisiones y estudios representativos publicados en los últimos años.
+
+\begin{table}[h]
+\centering
+\caption{Resumen de revisiones y estudios clave sobre gestión de potencia en sistemas energéticos}
+\label{tab:reviews_summary}
+\begin{tabular}{l l c}
+\hline
+\textbf{Referencia} & \textbf{Enfoque Principal} & \textbf{Año} \\
+\hline
+Joshi et al. \cite{Joshi2023} & IA en microgrids terrestres & 2023 \\
+Shakoor et al. \cite{Shakoor2025} & EPS en CubeSats & 2025 \\
+Abieba et al. \cite{Abieba2025} & IA aplicada a satélites & 2025 \\
+Ye et al. \cite{Ye2026_SpaceGrid} & Gestión cooperativa en constelaciones & 2026 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{fig2.png}
+\caption{Evolución temporal del número de publicaciones académicas sobre gestión de potencia basada en IA en sistemas satelitales y microgrids (2018-2026).}
+\label{fig:publications_evolution}
+\end{figure}
+
+En conjunto, la literatura revela brechas importantes: escasa integración de pronósticos orbitales en tiempo real, limitada experiencia en aprendizaje por refuerzo profundo bajo restricciones estrictas de radiación y computación embebida, y una adopción aún incipiente de estrategias cooperativas distribuidas. Estas carencias motivan directamente el desarrollo propuesto en este trabajo, que busca cerrar precisamente algunas de estas brechas mediante un marco híbrido adaptado al entorno espacial.

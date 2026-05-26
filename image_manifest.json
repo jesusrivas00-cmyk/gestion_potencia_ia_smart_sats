@@ -1,0 +1,20 @@
+{
+    "fig1.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, negro para líneas principales, diagrama de bloques claro de arquitectura EPS en CubeSat mostrando paneles solares, MPPT, baterías, reguladores DC-DC, bus de distribución y cargas principales, flechas de flujo de energía, etiquetas fuera de la imagen, estilo limpio IEEE, sin sombras, sin gradientes, sin texto incrustado dentro de la imagen, alta claridad técnica"
+    },
+    "fig2.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, negro para líneas y ejes, gráfico de líneas o barras mostrando evolución temporal de publicaciones académicas desde 2018 hasta 2026, eje X años, eje Y número de publicaciones, dos series de datos (una para microgrids IA, otra para space/satélites IA), leyenda clara fuera de gráfico, estilo limpio IEEE, sin sombras, sin gradientes, sin texto incrustado dentro de la imagen, alta claridad técnica"
+    },
+    "fig3.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, negro para líneas y bloques, diagrama claro del agente DRL mostrando bloques de entrada (SOC, potencia solar, demanda, estado orbital), red neuronal con capas ocultas, bloques de política y valor, salidas de acciones (distribución de potencia, control de cargas), flechas de flujo de datos, estilo limpio y profesional IEEE, sin sombras, sin gradientes, sin texto incrustado dentro de la imagen, alta claridad técnica"
+    },
+    "fig4.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, negro para líneas y ejes, gráfico de líneas múltiples mostrando perfiles de State of Charge (SOC) versus tiempo (órbitas) para tres métodos: Traditional (rojo), PID (naranja) y DRL Propuesto (azul), ejes claramente marcados, leyenda fuera del gráfico, estilo limpio IEEE, sin sombras, sin gradientes, sin texto incrustado dentro de la imagen, alta claridad técnica"
+    },
+    "fig5.png": {
+        "prompt_ia": "2D technical vector diagram, engineering schematic, flat design, minimalista, fondo blanco puro, colores azul cobalto #0047AB y gris técnico #4A4A4A, negro para líneas y ejes, gráfico combinado con curvas de recompensa acumulada, pérdida de política y tasa de episodios exitosos durante entrenamiento del agente DRL, múltiples líneas o ejes secundarios, leyenda clara fuera del gráfico, estilo limpio IEEE, sin sombras, sin gradientes, sin texto incrustado dentro de la imagen, alta claridad técnica"
+    },
+    "fig_none": {
+        "prompt_ia": "No se requiere generación de figura nueva para esta sección según los insumos especificados (vacíos). Se recomienda mantener consistencia visual con figuras anteriores del documento."
+    }
+}

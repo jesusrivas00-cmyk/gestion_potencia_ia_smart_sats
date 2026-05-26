@@ -1,0 +1,47 @@
+\section{Introducción}
+
+\subsection{1.1 Antecedentes y Motivación}
+
+Aunque los sistemas de potencia satelital han evolucionado notablemente en las últimas décadas, continúan operando bajo restricciones físicas implacables. La transición hacia satélites inteligentes —capaces de tomar decisiones autónomas y adaptarse a condiciones cambiantes— ha intensificado la necesidad de una gestión energética más sofisticada. Resulta particularmente llamativo cómo la proliferación de constelaciones y CubeSats ha multiplicado las demandas operativas mientras los recursos energéticos permanecen inherentemente limitados.
+
+La literatura reciente destaca el rol transformador que puede jugar la inteligencia artificial en este dominio. Abieba et al. \cite{Abieba2025} subrayan conceptos fundamentales y aplicaciones concretas de IA en la gestión de energía satelital, enfatizando su capacidad para pasar de enfoques reactivos a estrategias predictivas y proactivas. Esta motivación no surge de un mero entusiasmo tecnológico: en entornos donde cada watt-hora cuenta y las oportunidades de mantenimiento son inexistentes, la automatización inteligente deja de ser opcional para convertirse en un factor determinante de viabilidad de misión.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.85\linewidth]{fig1.png}
+\caption{Arquitectura típica de un Electrical Power System (EPS) en CubeSat, mostrando paneles solares, baterías, reguladores y distribución de cargas.}
+\label{fig:eps_architecture}
+\end{figure}
+
+\subsection{1.2 Desafíos en Sistemas Satelitales}
+
+Uno de los desafíos persistentes al analizar estos sistemas radica en la extrema variabilidad de la fuente primaria de energía. Los períodos de eclipse, la degradación progresiva de paneles fotovoltaicos y las fluctuaciones en la demanda de cargas —especialmente en payloads de sensores o comunicaciones— generan escenarios donde los enfoques deterministas tradicionales muestran limitaciones severas. En muchos casos estudiados, los sistemas basados en algoritmos de seguimiento del punto de máxima potencia (MPPT) fijos o reglas heurísticas tienden a subutilizar recursos disponibles o, peor aún, comprometen la longevidad de las baterías.
+
+Aunque las técnicas de inteligencia artificial han demostrado éxito en microgrids terrestres, su traslación directa al entorno espacial no resulta trivial. Joshi et al. \cite{Joshi2023} ofrecen una revisión exhaustiva de técnicas de machine learning aplicadas a sistemas de gestión energética, revelando tanto potenciales como brechas importantes cuando se consideran restricciones de computación embebida, radiación y latencia cero de intervención humana. No obstante, cabe matizar que la mayoría de estas soluciones asumen entornos controlados y conectados, condiciones que raramente se cumplen en órbita.
+
+\subsection{1.3 Contribuciones del Trabajo}
+
+Lejos de ser un problema resuelto, la gestión cooperativa de energía en constelaciones representa un frente abierto donde los avances recientes comienzan a mostrar caminos prometedores. Ye et al. \cite{Ye2026_SpaceGrid} ilustran precisamente esta tendencia hacia arquitecturas colaborativas en satélites, aunque aún con limitaciones en adaptabilidad en tiempo real.
+
+El presente trabajo propone un marco integral de gestión de potencia basado en inteligencia artificial que integra aprendizaje por refuerzo profundo con mecanismos de optimización cooperativa. Entre las contribuciones principales destacan: (i) un agente DRL capaz de tomar decisiones de distribución energética considerando pronósticos locales y compartidos; (ii) una metodología de evaluación en entornos orbitales LEO realistas; y (iii) evidencia cuantitativa de mejoras sustanciales en fiabilidad y eficiencia.
+
+Para contextualizar mejor el avance, la Tabla 1 presenta una comparación sintética entre enfoques tradicionales y la aproximación basada en IA.
+
+\begin{table}[h]
+\centering
+\caption{Comparación de métodos tradicionales versus enfoques basados en IA para gestión de potencia en satélites}
+\label{tab:comparison}
+\begin{tabular}{lcc}
+\hline
+\textbf{Aspecto} & \textbf{Métodos Tradicionales} & \textbf{Enfoque IA Propuesto} \\
+\hline
+Adaptabilidad a variabilidad & Baja & Alta \\
+Utilización de energía & 60-75\% & 85-95\% (estimado) \\
+Tiempo de respuesta & Segundos-minutos & Milisegundos \\
+Gestión en constelaciones & Limitada & Cooperativa \\
+Tolerancia a fallos & Reactiva & Predictiva-proactiva \\
+\hline
+\end{tabular}
+\end{table}
+
+El resto del artículo se organiza de la siguiente manera: la Sección 2 revisa el estado del arte, la Sección 3 detalla la metodología propuesta, la Sección 4 presenta simulaciones y resultados, la Sección 5 discute implicaciones y limitaciones, mientras que la Sección 6 concluye y propone líneas futuras de investigación.

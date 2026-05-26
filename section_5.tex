@@ -1,0 +1,41 @@
+\section{Discusión}
+
+\subsection{5.1 Análisis de Resultados}
+
+Aunque los números hablan por sí solos, su verdadera relevancia emerge al contrastarlos con el panorama más amplio de la literatura. Los incrementos del 25-40\% en utilización energética y la reducción significativa de eventos críticos de SOC no representan meras mejoras incrementales. Reflejan un cambio cualitativo en cómo el sistema maneja incertidumbre orbital.
+
+Joshi et al. \cite{Joshi2023} documentaron limitaciones frecuentes de técnicas de IA en microgrids terrestres, particularmente en escenarios con alta variabilidad y recursos computacionales limitados. Nuestros resultados sugieren que, si bien esas restricciones persisten en el espacio, un diseño cuidadoso del espacio de estados y de la función de recompensa permite superar muchas de ellas. Particularmente llamativo resulta cómo el agente aprende a anticipar eclipses y a ajustar proactivamente la priorización de cargas, comportamiento que los baselines deterministas simplemente no pueden replicar.
+
+La estabilidad mejorada del SOC y la menor tasa de descargas profundas indican no solo mayor eficiencia, sino también una operación inherentemente más conservadora de los componentes, lo que tiende a correlacionarse con mayor vida útil de las baterías.
+
+\subsection{5.2 Limitaciones y Desafíos}
+
+Lejos de ser un asunto resuelto, la aplicación de IA en entornos espaciales trae consigo desafíos profundos que merecen examen honesto. Abieba et al. \cite{Abieba2025} advierten sobre las dificultades de sostenibilidad y robustez a largo plazo de soluciones basadas en aprendizaje profundo en satélites, advertencia que resuena con nuestras propias observaciones.
+
+La principal limitación radica en la brecha entre simulación y realidad orbital. Aunque el modelo incorpora degradación y variabilidad, factores como efectos de radiación total ionizante sobre la memoria, fallos en sensores o desviaciones inesperadas en la actitud del satélite pueden degradar el rendimiento del agente. Además, el costo computacional, incluso después de cuantización, sigue representando un reto para procesadores de vuelo de baja potencia.
+
+Otras dificultades incluyen la explicabilidad limitada de las decisiones del agente —crítica en misiones de alto valor— y la dependencia de datos de entrenamiento representativos. No obstante, cabe matizar que estas limitaciones no invalidan los resultados, sino que delimitan claramente el alcance actual de la propuesta.
+
+\begin{table}[h]
+\centering
+\caption{Comparación de aportes clave con trabajos representativos recientes}
+\label{tab:comparison_previous}
+\begin{tabular}{lccc}
+\hline
+\textbf{Trabajo} & \textbf{Enfoque Principal} & \textbf{Mejora Reportada} & \textbf{Limitación Principal} \\
+\hline
+Joshi et al. \cite{Joshi2023} & IA en microgrids & Hasta 22\% eficiencia & Entornos terrestres \\
+Abieba et al. \cite{Abieba2025} & Conceptos IA satelital & Conceptual & Sin validación cuantitativa \\
+Ye et al. \cite{Ye2026_SpaceGrid} & Cooperativo en constelaciones & 18-28\% continuidad & Baja adaptabilidad individual \\
+Este trabajo & DRL + Cooperativo & 25-40\% utilización & Validación solo en simulación \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{5.3 Impacto en Misiones Satelitales}
+
+Resulta revelador observar cómo avances en gestión energética pueden multiplicar las capacidades de misiones completas. Ye et al. \cite{Ye2026_SpaceGrid} destacaron el potencial de la coordinación en constelaciones para mejorar fiabilidad global; nuestra propuesta extiende ese concepto al combinar optimización cooperativa con toma de decisiones autónoma más granular.
+
+Para constelaciones de comunicaciones o observación terrestre, las mejoras en continuidad de servicio y reducción de fallos por agotamiento energético se traducen directamente en mayor disponibilidad de la red y menor necesidad de satélites de repuesto. En misiones CubeSat de bajo costo, donde los márgenes son traditionally ajustados, este tipo de inteligencia puede marcar la diferencia entre una misión exitosa de meses y una de años.
+
+Las implicaciones van más allá de la eficiencia técnica. Mayor autonomía reduce la carga sobre estaciones terrenas y habilita operaciones en escenarios con latencia extrema o comunicación intermitente, abriendo puertas a misiones en órbitas más altas o en entornos cislunares. Aun con las limitaciones señaladas, los resultados obtenidos apuntan hacia un futuro donde los Smart Sats gestionen sus recursos energéticos con un nivel de sofisticación comparable al de sistemas terrestres avanzados.

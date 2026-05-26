@@ -1,0 +1,68 @@
+\section{Metodología Propuesta}
+
+\subsection{3.1 Arquitectura del Sistema}
+
+Construir un sistema de gestión de potencia verdaderamente inteligente para satélites exige integrar capas de percepción, decisión y actuación de forma coherente. La arquitectura propuesta consta de tres módulos principales: el subsistema de adquisición y monitoreo energético, el núcleo de inteligencia artificial y el actuador de distribución de potencia. 
+
+Sensores de tensión, corriente y temperatura alimentan un estado del sistema que incluye State of Charge (SOC), predicciones de irradiancia solar basadas en modelo orbital y perfil de carga esperado. Este estado se alimenta al agente de IA, cuya salida modula los convertidores DC-DC y los esquemas de prioridad de cargas. El diseño mantiene compatibilidad con arquitecturas EPS convencionales, facilitando una posible implementación incremental.
+
+\subsection{3.2 Modelo de Aprendizaje por Refuerzo}
+
+Particularmente llamativo es el potencial del aprendizaje por refuerzo profundo para manejar la incertidumbre inherente al entorno orbital. El agente DRL toma decisiones de asignación de energía cada intervalo de control (típicamente 10-60 segundos), equilibrando consumo inmediato, reserva de batería y oportunidades futuras.
+
+El espacio de estados incluye SOC actual, potencia generada, demanda prevista de cargas, posición orbital y nivel de radiación. Las acciones comprenden desconexión/selectiva de cargas no críticas, ajuste de frecuencias de operación y solicitud de sharing energético con vecinos en constelación. 
+
+Halperin \cite{Halperin2022} propone en su sistema patentado mecanismos de optimización de duty cycle que sirvieron de inspiración para definir parámetros ajustables del agente, especialmente en la ponderación entre conservación y rendimiento.
+
+La función de recompensa, elemento central del entrenamiento, se define como:
+
+\begin{equation}
+r_t = w_1 \cdot \eta_{util} + w_2 \cdot (1 - |SOC_{target} - SOC_t|) - w_3 \cdot P_{penalty} - w_4 \cdot \Delta_{carga}
+\label{eq:reward}
+\end{equation}
+
+donde $\eta_{util}$ representa la utilización eficiente de energía disponible, $P_{penalty}$ penaliza caídas críticas de SOC y $\Delta_{carga}$ penaliza interrupciones inesperadas de servicio. Los pesos se ajustaron empíricamente durante el entrenamiento.
+
+\subsection{3.3 Optimización Cooperativa en Constelaciones}
+
+Uno de los desafíos persistentes al escalar soluciones individuales radica en el potencial sinérgico que surge cuando múltiples satélites coordinan su gestión energética. La metodología propuesta extiende el agente DRL individual hacia un esquema multi-agente con comunicación limitada.
+
+Siguiendo la línea de control unificado AI-driven presentada por Ye et al. \cite{Ye2026_SpaceGrid}, se implementa un mecanismo de optimización cooperativa donde cada satélite comparte resúmenes compactos de su estado energético (SOC pronosticado y exceso/déficit esperado) con vecinos en la constelación. Esta información modifica la función de recompensa local, permitiendo transferencias virtuales de prioridad o ajustes coordinados de consumo.
+
+El resultado es un comportamiento emergente donde la constelación como conjunto mantiene niveles de fiabilidad superiores al funcionamiento aislado de sus miembros.
+
+\subsection{3.4 Consideraciones de Implementación Embebida}
+
+Ningún marco de IA para espacio resulta útil si no puede ejecutarse bajo las severas restricciones de los procesadores de vuelo. Aquí radica una de las mayores tensiones del trabajo.
+
+Uko et al. \cite{Uko2026} demuestran avances prometedores en schedulers energy-aware usando TinyML en plataformas CubeSat-IoT, experiencia que se ha incorporado directamente en las consideraciones de despliegue. Se optó por destilar el modelo DRL mediante técnicas de pruning y cuantización a 8 bits, reduciendo significativamente la huella de memoria y consumo.
+
+La Tabla 3 resume los hiperparámetros principales del modelo entrenado.
+
+\begin{table}[h]
+\centering
+\caption{Hiperparámetros del modelo de Aprendizaje por Refuerzo Profundo}
+\label{tab:hyperparameters}
+\begin{tabular}{l l}
+\hline
+\textbf{Parámetro} & \textbf{Valor} \\
+\hline
+Algoritmo & PPO (Proximal Policy Optimization) \\
+Tasa de aprendizaje & $2.5 \times 10^{-4}$ \\
+Factor de descuento ($\gamma$) & 0.99 \\
+Número de epochs por actualización & 10 \\
+Tamaño del batch & 2048 \\
+Capas ocultas & [256, 256] \\
+Entropía inicial & 0.02 \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\linewidth]{fig3.png}
+\caption{Diagrama del agente de Aprendizaje por Refuerzo Profundo propuesto, mostrando entradas de estado, red neuronal política y salidas de acción sobre el sistema de potencia.}
+\label{fig:drl_agent}
+\end{figure}
+
+En resumen, la metodología equilibra deliberadamente rendimiento teórico con viabilidad práctica. Quedan desafíos abiertos en robustez ante radiación y validación en hardware real, aspectos que se abordan parcialmente mediante simulación de alto fidelidad pero que merecen atención continua en trabajos futuros.

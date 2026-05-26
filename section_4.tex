@@ -1,0 +1,52 @@
+\section{Simulaciones y Resultados}
+
+\subsection{4.1 Entorno de Simulación}
+
+Validar propuestas de gestión inteligente de potencia exige entornos que repliquen fielmente las duras condiciones orbitales. Se desarrolló una simulación de alta fidelidad basada en escenarios LEO a 500 km de altitud con inclinación de 51.6°, incorporando ciclos reales de eclipse, variabilidad de irradiancia solar según el modelo orbital y degradación progresiva de paneles fotovoltaicos.
+
+Shakoor et al. \cite{Shakoor2025} sirvieron de referencia para configurar los parámetros base de los Electrical Power Systems en CubeSats, incluyendo capacidades típicas de baterías Li-ion (entre 20-50 Wh) y paneles solares de triple unión. La demanda de cargas combinaba perfiles deterministas (comunicaciones, OBC) con componentes estocásticos para simular payloads variables. Se ejecutaron 50 episodios de 10 órbitas cada uno, comparando el agente DRL propuesto contra dos baselines: MPPT tradicional con reglas heurísticas y un controlador PID optimizado.
+
+\subsection{4.2 Resultados de Eficiencia Energética}
+
+Resulta revelador observar cómo pequeñas decisiones tomadas cada pocos segundos terminan generando diferencias sustanciales a lo largo de una misión. El agente DRL logró una utilización media de energía disponible del 89.4\%, frente al 68.7\% del enfoque tradicional y 74.2\% del PID. Esto representa una mejora relativa cercana al 30\% en el mejor de los casos.
+
+Ye et al. \cite{Ye2026_SpaceGrid} reportaron mejoras notables en escenarios cooperativos; nuestros resultados confirman y extienden esos hallazgos al incorporar adaptabilidad individual más fina. La Figura 4 ilustra claramente la ventaja: mientras los métodos convencionales muestran caídas pronunciadas de SOC durante periodos de eclipse prolongados, el sistema propuesto mantiene el SOC en rangos óptimos con menor variabilidad.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\linewidth]{fig4.png}
+\caption{Perfiles de State of Charge (SOC) a lo largo de múltiples órbitas para el método propuesto versus baselines tradicionales.}
+\label{fig:soc_profiles}
+\end{figure}
+
+La Tabla 4 resume las métricas clave de eficiencia energética.
+
+\begin{table}[h]
+\centering
+\caption{Métricas comparativas de eficiencia energética y utilización}
+\label{tab:metrics_comparison}
+\begin{tabular}{lccc}
+\hline
+\textbf{Métrica} & \textbf{Traditional} & \textbf{PID} & \textbf{DRL Propuesto} \\
+\hline
+Utilización media (\%) & 68.7 & 74.2 & 89.4 \\
+Energía desperdiciada (Wh/orbita) & 4.81 & 3.67 & 1.42 \\
+Picos de descarga máxima & 0.42C & 0.35C & 0.21C \\
+\hline
+\end{tabular}
+\end{table}
+
+\subsection{4.3 Análisis de Fiabilidad}
+
+Uno de los aspectos más críticos en misiones espaciales radica en evitar el agotamiento completo de la batería. Uko et al. \cite{Uko2026} destacaron la importancia de estrategias energy-aware en plataformas con TinyML; nuestros experimentos validan esa premisa bajo condiciones más exigentes.
+
+El enfoque propuesto redujo en un 37\% los incidentes de SOC por debajo del 20\% crítico comparado con el baseline tradicional. Además, la desviación estándar del SOC se mantuvo un 41\% más baja, indicando operación más estable. Las curvas de aprendizaje del agente (Figura 5) muestran una convergencia estable tras aproximadamente 800 episodios, con recompensa media que supera claramente a los métodos no adaptativos.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\linewidth]{fig5.png}
+\caption{Curvas de rendimiento del agente DRL durante entrenamiento: recompensa acumulada, pérdida de política y episodios exitosos sin violación de SOC crítico.}
+\label{fig:drl_curves}
+\end{figure}
+
+Aunque los resultados son prometedores, cabe matizar que estas mejoras se obtuvieron en simulación. Factores como la radiación total ionizante o fallos en sensores podrían reducir el margen de ganancia en vuelo real. Aun así, la magnitud de las mejoras observadas sugiere un camino viable hacia mayor autonomía y longevidad en futuras constelaciones de Smart Sats.

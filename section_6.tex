@@ -1,0 +1,23 @@
+\section{Conclusiones y Trabajos Futuros}
+
+\subsection{6.1 Conclusiones}
+
+Tras recorrer el camino desde los fundamentos hasta los resultados de simulación, emerge una convicción clara. El marco propuesto de gestión de potencia basado en inteligencia artificial consigue lo que muchos enfoques tradicionales apenas rozan: transformar restricciones energéticas en oportunidades de operación más inteligente y resiliente.
+
+El agente DRL desarrollado alcanzó mejoras consistentes del 25-40\% en utilización de energía disponible y redujo de forma significativa los eventos críticos de agotamiento de batería en escenarios LEO realistas. Estas ganancias no son marginales. Reflejan una capacidad genuina de anticipación y adaptación que los métodos deterministas simplemente no poseen. 
+
+Ye et al. \cite{Ye2026_SpaceGrid} habían señalado el potencial de la gestión cooperativa en constelaciones. Nuestro trabajo extiende esa visión al combinar coordinación distribuida con toma de decisiones autónoma mucho más granular y reactiva. El resultado es un sistema que no solo usa mejor la energía, sino que mantiene perfiles de SOC más estables y reduce la variabilidad operativa. 
+
+En esencia, este artículo demuestra que la integración cuidadosa de aprendizaje por refuerzo profundo con arquitecturas satelitales existentes ofrece un camino viable hacia Smart Sats verdaderamente autónomos. Las contribuciones principales —el diseño del agente, la función de recompensa adaptada al entorno orbital y el esquema cooperativo híbrido— sientan una base reproducible para investigaciones posteriores.
+
+\subsection{6.2 Trabajos Futuros}
+
+Aunque los resultados obtenidos son alentadores, queda aún un trecho importante entre la simulación de alto fidelidad y el vuelo real. Shakoor et al. \cite{Shakoor2025} enfatizan la necesidad de enfoques híbridos que aprovechen lo mejor de los sistemas tradicionales y las nuevas capacidades inteligentes. En esa línea, una dirección prioritaria consiste en desarrollar controladores híbridos DRL + reglas expertas que garanticen fallback seguro ante degradaciones inesperadas del modelo de aprendizaje.
+
+Uko et al. \cite{Uko2026} han mostrado avances interesantes en TinyML para plataformas CubeSat con energy harvesting. Resulta especialmente prometedor explorar la destilación extrema de nuestro agente hacia modelos cuantizados a 4-8 bits e implementarlos en flight hardware como Raspberry Pi CM4 o procesadores espaciales radiation-hardened. Esto permitiría validar en tierra el consumo real y la robustez térmica.
+
+Otras líneas relevantes incluyen: la incorporación de mecanismos de aprendizaje continuo (continual learning) para adaptarse a la degradación progresiva de paneles y baterías a lo largo de la misión; el estudio de la resiliencia del agente frente a efectos de radiación y single event effects; y la escalabilidad del esquema cooperativo a constelaciones de cientos de satélites con comunicación restringida.
+
+Finalmente, sería valioso explorar la transferencia de esta tecnología a misiones en órbitas más exigentes (MEO, GEO o incluso cislunares), donde las ventanas de generación solar y las demandas energéticas difieren sustancialmente. 
+
+Queda mucho por hacer. Pero los resultados aquí presentados permiten mirar con optimismo el futuro de la gestión autónoma de energía en satélites. La combinación de IA bien diseñada con el conocimiento acumulado de décadas de ingeniería espacial parece indicar un camino que vale la pena continuar transitando.

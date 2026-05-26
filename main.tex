@@ -1,0 +1,46 @@
+\documentclass[10pt, journal, final, twocolumn, letterpaper]{IEEEtran}
+
+% --- PREÁMBULO DE PAQUETES ---
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath, amssymb, amsfonts, amsthm}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage{hyperref}
+\usepackage{color, xcolor}
+\usepackage{orcidlink} % Paquete específico para el icono y link de ORCID
+\usepackage[backend=biber, style=ieee, natbib=true]{biblatex}
+
+% --- CONFIGURACIÓN DE BIBLIOGRAFÍA ---
+\addbibresource{references.bib}
+
+% --- METADATOS DEL DOCUMENTO ---
+\title{Gestión de Potencia Basada en IA para Automatización de Distribución de Energía y Mejora de Fiabilidad en Satélites Inteligentes}
+
+\author{
+    \IEEEauthorblockN{Héctor A. Martínez
+    \orcidlink{0009-0000-8039-3585}},
+    \and
+    \IEEEauthorblockN{...} \\
+    Agencia Bolivariana para Actividades Espaciales\\
+    Email: \{ hmartinez, ... \}@abae.gob.ve
+}
+
+\begin{document}
+\maketitle
+
+\input{abstract.tex}
+
+\input{section_1.tex}
+\input{section_2.tex}
+\input{section_3.tex}
+\input{section_4.tex}
+\input{section_5.tex}
+\input{section_6.tex}
+
+% --- BIBLIOGRAFÍA ---
+%\nocite{*}
+\printbibliography
+\end{document}
